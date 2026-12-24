@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧮 Primary 1 Maths · 一年级数学乐园 (Learning Mathematics 1)</title>
+  <link rel="stylesheet" href="styles.css?v=1.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body data-lang="both">
+
+  <!-- ============ APP HEADER ============ -->
+  <header id="app-header">
+    <div class="header-inner">
+      <!-- Top Utility Bar: Subject Switcher + Language Switcher -->
+      <div class="top-utility-bar">
+        <div class="subject-switcher">
+          <a href="../chinese/" class="subject-pill">🐼 <span class="lang-zh">华语</span> <span class="lang-en">Chinese</span></a>
+          <span class="subject-pill active">🧮 <span class="lang-zh">数学 P1</span> <span class="lang-en">Maths P1</span></span>
+        </div>
+
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="both">🌐 双语</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+      </div>
+
+      <!-- Mascot & Stars Bar -->
+      <div class="mascot-bar">
+        <div class="mascot-avatar" id="mascot-avatar">🦉</div>
+        <div class="mascot-speech" id="mascot-speech">
+          <p class="lang-en">Hi! I'm <strong>Owl Ollie</strong>! Ready for Singapore Primary 1 Maths? 🎉</p>
+          <p class="lang-zh">你好！我是<strong>猫头鹰老师</strong>！一起来挑战新加坡一年级数学吧！🎉</p>
+        </div>
+        <div class="star-badge" title="Total Stars Earned / 获得星星">
+          <span class="star-icon">⭐</span>
+          <span class="star-count" id="total-stars-count">0</span>
+        </div>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <h1 class="app-title">
+        🧮 <span class="lang-en">Primary 1 Maths</span>
+        <span class="lang-zh">一年级数学乐园</span>
+      </h1>
+      <p class="app-subtitle">
+        <span class="lang-en">20 Units + Reviews • Aligned with Singapore P1 Curriculum (SAP Book 1)</span>
+        <span class="lang-zh">20个单元 + 复习测试 • 紧扣新加坡小学一年级数学大纲</span>
+      </p>
+
+      <!-- Overall Progress -->
+      <div class="overall-progress-box">
+        <div class="progress-bar">
+          <div class="progress-bar-fill" id="overall-progress-fill"></div>
+        </div>
+        <span class="progress-label" id="overall-progress-text">0 / 24 Completed</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main id="app-main">
+
+    <!-- ============ VIEW 1: UNITS MAP ============ -->
+    <section id="view-units" class="view">
+      <div class="section-toolbar">
+        <div class="term-tabs" id="term-tabs">
+          <button class="term-tab active" data-term="all">
+            <span class="lang-en">All (20 Units)</span>
+            <span class="lang-zh">全部单元</span>
+          </button>
+          <button class="term-tab" data-term="1">
+            <span class="lang-en">Term 1 (U1–6)</span>
+            <span class="lang-zh">第一学期</span>
+          </button>
+          <button class="term-tab" data-term="2">
+            <span class="lang-en">Term 2 (U7–9)</span>
+            <span class="lang-zh">第二学期</span>
+          </button>
+          <button class="term-tab" data-term="3">
+            <span class="lang-en">Term 3 (U10–15)</span>
+            <span class="lang-zh">第三学期</span>
+          </button>
+          <button class="term-tab" data-term="4">
+            <span class="lang-en">Term 4 (U16–20)</span>
+            <span class="lang-zh">第四学期</span>
+          </button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="action-pill-btn write-nav-btn" id="open-write-numbers-btn">
+            ✍️ <span class="lang-en">Write 0–9</span><span class="lang-zh">学写数字</span>
+          </button>
+          <button class="action-pill-btn formula-btn" id="open-formulae-btn">
+            📖 <span class="lang-en">Formulae Sheet</span><span class="lang-zh">公式秘籍</span>
+          </button>
+          <button class="action-pill-btn reset-btn" id="reset-progress-btn">
+            🔄 <span class="lang-en">Reset</span><span class="lang-zh">重置</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="units-grid" id="units-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ============ VIEW 2: PRACTICE ARENA ============ -->
+    <section id="view-practice" class="view hidden">
+      <div class="practice-top-bar">
+        <button class="back-btn" id="back-to-units-btn">
+          ← <span class="lang-en">Units</span><span class="lang-zh">返回单元</span>
+        </button>
+
+        <div class="practice-meta">
+          <span class="practice-badge" id="practice-unit-badge">Unit 1</span>
+          <span class="practice-counter" id="practice-counter">1 / 10</span>
+          <span class="streak-badge" id="streak-badge">🔥 0</span>
+        </div>
+
+        <button class="tip-mini-btn" id="unit-tip-btn" title="Unit Notes / 单元要点">
+          💡 <span class="lang-en">Notes</span><span class="lang-zh">要点</span>
+        </button>
+      </div>
+
+      <!-- Progress bar inside quiz -->
+      <div class="quiz-progress-track">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="question-card">
+        <div class="question-header-row">
+          <span class="q-type-tag" id="q-type-tag">Practice</span>
+          <div style="display:flex;gap:0.4rem;align-items:center;">
+            <button class="speak-q-btn" id="shuffle-q-btn" title="New Random Question / 换一道随机题">
+              🔀 <span class="lang-en">New Q</span><span class="lang-zh">换一题</span>
+            </button>
+            <button class="speak-q-btn" id="speak-q-btn" title="Read Question Aloud / 朗读题目">
+              🔊 <span class="lang-en">Read</span><span class="lang-zh">读题</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="question-prompt" id="question-prompt">
+          <!-- Bilingual question text -->
+        </div>
+
+        <!-- Visual Diagram Area (SVG / Icons / Clocks / Coins / Number Bonds) -->
+        <div class="question-visual" id="question-visual">
+          <!-- Dynamic visual content -->
+        </div>
+
+        <!-- Answer Area: Either MCQ buttons or Number Input + Keypad -->
+        <div class="answer-area" id="answer-area">
+          <!-- Dynamic options or keypad -->
+        </div>
+
+        <!-- Hint Box -->
+        <div class="hint-row">
+          <button class="hint-toggle-btn" id="hint-toggle-btn">
+            💡 <span class="lang-en">Show Hint</span><span class="lang-zh">看提示</span>
+          </button>
+        </div>
+        <div class="hint-box hidden" id="hint-box"></div>
+
+        <!-- Feedback & Step-by-step Worked Solution -->
+        <div class="feedback-panel hidden" id="feedback-panel">
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="worked-solution" id="worked-solution"></div>
+          <button class="next-q-btn" id="next-q-btn">
+            <span class="lang-en">Next Question →</span>
+            <span class="lang-zh">下一题 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 3: SUMMARY / VICTORY ============ -->
+    <section id="view-summary" class="view hidden">
+      <div class="summary-card">
+        <div class="summary-trophy" id="summary-trophy">🏆</div>
+        <h2 class="summary-title" id="summary-title">
+          <span class="lang-en">Awesome Job!</span>
+          <span class="lang-zh">太棒了！</span>
+        </h2>
+        <div class="summary-stars" id="summary-stars">⭐⭐⭐</div>
+        <div class="summary-score-box">
+          <span class="summary-score-num" id="summary-score-num">10 / 10</span>
+          <span class="summary-score-pct" id="summary-score-pct">100%</span>
+        </div>
+
+        <div class="summary-mistakes hidden" id="summary-mistakes">
+          <h3>
+            📝 <span class="lang-en">Let's Review Mistakes</span>
+            <span class="lang-zh">错题回顾</span>
+          </h3>
+          <div id="mistakes-list"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="primary-btn" id="retry-unit-btn">
+            🔁 <span class="lang-en">Practice Again (New Questions)</span>
+            <span class="lang-zh">再来一轮（新题目）</span>
+          </button>
+          <button class="secondary-btn" id="next-unit-btn">
+            ➡️ <span class="lang-en">Next Unit</span>
+            <span class="lang-zh">下一单元</span>
+          </button>
+          <button class="ghost-btn" id="summary-home-btn">
+            🗺️ <span class="lang-en">All Units</span>
+            <span class="lang-zh">返回目录</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 4: WRITE NUMBERS (0–9) ============ -->
+    <section id="view-write-numbers" class="view hidden">
+      <div class="practice-top-bar">
+        <button class="back-btn" id="write-back-btn">
+          ← <span class="lang-en">Units</span><span class="lang-zh">返回单元</span>
+        </button>
+        <div class="practice-meta">
+          <span class="practice-badge">✍️ <span class="lang-en">Learn to Write Numbers</span><span class="lang-zh">学写数字 0–9</span></span>
+        </div>
+        <button class="speak-q-btn" id="write-speak-btn">
+          🔊 <span class="lang-en">Listen</span><span class="lang-zh">听口诀</span>
+        </button>
+      </div>
+
+      <!-- Number Picker 0-9 -->
+      <div class="num-picker-strip" id="num-picker-strip">
+        <!-- Populated by write_numbers.js -->
+      </div>
+
+      <div class="write-studio-card">
+        <!-- Digit Info & Bilingual Writing Rhyme -->
+        <div class="write-info-header">
+          <div class="write-digit-title">
+            <span class="big-digit-pill" id="write-digit-pill">0</span>
+            <div>
+              <div class="write-word-row">
+                <span class="lang-en" id="write-word-en">zero</span>
+                <span class="lang-zh" id="write-word-zh">零</span>
+              </div>
+              <div class="write-rhyme-box">
+                <span class="lang-en" id="write-rhyme-en"></span>
+                <span class="lang-zh" id="write-rhyme-zh"></span>
+              </div>
+            </div>
+          </div>
+          <div class="write-stars-status" id="write-stars-status"></div>
+        </div>
+
+        <!-- Two-Column Workspace: Left = Animated Stroke Demo, Right = Interactive Trace Canvas -->
+        <div class="write-workspace">
+          <!-- Left: Stroke Order Demo -->
+          <div class="write-panel">
+            <div class="write-panel-title">
+              👀 <span class="lang-en">Step 1: Watch Stroke Order</span><span class="lang-zh">第一步：看笔顺示范</span>
+            </div>
+            <div class="writing-paper-box demo-paper-box" id="write-demo-box">
+              <div class="paper-line top-line"></div>
+              <div class="paper-line mid-line"></div>
+              <div class="paper-line bot-line"></div>
+              <div id="write-demo-svg-wrap"></div>
+            </div>
+            <button class="demo-play-btn" id="write-demo-btn">
+              ▶ <span class="lang-en">Play Stroke Demo</span><span class="lang-zh">播放笔顺动画</span>
+            </button>
+          </div>
+
+          <!-- Right: Interactive Tracing Pad -->
+          <div class="write-panel">
+            <div class="write-panel-title">
+              ✏️ <span class="lang-en">Step 2: Trace &amp; Write Here</span><span class="lang-zh">第二步：跟着描红写一写</span>
+            </div>
+            <div class="writing-paper-box trace-paper-box" id="write-trace-box">
+              <div class="paper-line top-line"></div>
+              <div class="paper-line mid-line"></div>
+              <div class="paper-line bot-line"></div>
+              <div class="trace-guide-layer" id="trace-guide-layer"></div>
+              <canvas id="write-trace-canvas" width="260" height="260"></canvas>
+            </div>
+
+            <!-- Pen Colors & Controls -->
+            <div class="write-tools-row">
+              <div class="pen-colors" id="pen-colors">
+                <button class="color-dot active" data-color="#EA580C" style="background:#EA580C;" aria-label="Orange"></button>
+                <button class="color-dot" data-color="#2563EB" style="background:#2563EB;" aria-label="Blue"></button>
+                <button class="color-dot" data-color="#16A34A" style="background:#16A34A;" aria-label="Green"></button>
+                <button class="color-dot" data-color="#9333EA" style="background:#9333EA;" aria-label="Purple"></button>
+              </div>
+              <button class="tool-mini-btn" id="toggle-guide-btn">
+                👁️ <span class="lang-en">Guide: ON</span><span class="lang-zh">描红：开</span>
+              </button>
+              <button class="tool-mini-btn clear-btn" id="write-clear-btn">
+                🧹 <span class="lang-en">Clear</span><span class="lang-zh">重写</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & Action Row -->
+        <div class="write-feedback hidden" id="write-feedback"></div>
+
+        <div class="write-bottom-actions">
+          <button class="primary-btn" id="write-check-btn">
+            ✅ <span class="lang-en">Check My Writing</span><span class="lang-zh">检查我写的数字</span>
+          </button>
+          <button class="secondary-btn" id="write-next-num-btn">
+            ➡️ <span class="lang-en">Next Number</span><span class="lang-zh">下一个数字</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ MODAL: FORMULAE & UNIT NOTES ============ -->
+  <div class="modal-overlay hidden" id="formulae-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title">
+          📖 <span class="lang-en">Primary 1 Formulae & Key Notes</span>
+          <span class="lang-zh">一年级数学公式与要点</span>
+        </h2>
+        <button class="modal-close-btn" id="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="sound_effects.js?v=1.2"></script>
+  <script src="units_data.js?v=1.2"></script>
+  <script src="write_numbers.js?v=1.2"></script>
+  <script src="app.js?v=1.2"></script>
+</body>
+</html>
