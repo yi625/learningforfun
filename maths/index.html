@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🧮 Primary 1 Maths · 一年级数学乐园 (Learning Mathematics 1)</title>
-  <link rel="stylesheet" href="styles.css?v=1.1">
+  <link rel="stylesheet" href="styles.css?v=1.3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -21,10 +21,19 @@
           <span class="subject-pill active">🧮 <span class="lang-zh">数学 P1</span> <span class="lang-en">Maths P1</span></span>
         </div>
 
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" data-lang="both">🌐 双语</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中文</button>
+        <div class="top-right-controls">
+          <!-- Shared Child Profile Badge (synced with /chinese/) -->
+          <button class="maths-profile-badge" id="maths-profile-badge" title="Synced with Chinese profile / 与华语账号同步">
+            <span id="maths-user-avatar">🐼</span>
+            <span id="maths-user-name">Student</span>
+            <span class="edit-icon">✏️</span>
+          </button>
+
+          <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="both">🌐 双语</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="zh">中文</button>
+          </div>
         </div>
       </div>
 
@@ -339,9 +348,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="sound_effects.js?v=1.2"></script>
-  <script src="units_data.js?v=1.2"></script>
-  <script src="write_numbers.js?v=1.2"></script>
-  <script src="app.js?v=1.2"></script>
+  <script src="sound_effects.js?v=1.3"></script>
+  <script src="units_data.js?v=1.3"></script>
+  <script src="write_numbers.js?v=1.3"></script>
+  <script src="app.js?v=1.3"></script>
 </body>
 </html>

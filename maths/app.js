@@ -7,6 +7,9 @@ const STORAGE_KEY = 'p1_maths_progress_v1';
 const state = {
   lang: 'both',       // 'both' | 'en' | 'zh'
   activeTerm: 'all',  // 'all' | '1' | '2' | '3' | '4'
+  profileId: '',
+  userName: '',
+  userAvatar: '🐼',
   progress: {},       // { u1: { stars: 3, bestScore: 10 }, ... }
   currentUnit: null,
   questions: [],
@@ -17,10 +20,77 @@ const state = {
   mistakes: []
 };
 
+// ---- Shared Profile Sync (linked with /chinese/ localStorage) ----
+function loadSharedProfile() {
+  try {
+    state.profileId = localStorage.getItem('chineseLearnerActiveProfileId') || '';
+    state.userName = localStorage.getItem('chineseLearnerUserName') || '';
+    state.userAvatar = localStorage.getItem('chineseLearnerUserAvatar') || '🐼';
+
+    // If profileId exists in shared directory, prefer its latest name/avatar
+    if (state.profileId) {
+      const rawDir = localStorage.getItem('chineseLearnerProfiles');
+      if (rawDir) {
+        const dir = JSON.parse(rawDir);
+        const p = dir[state.profileId];
+        if (p) {
+          if (p.name) state.userName = p.name;
+          if (p.avatar) state.userAvatar = p.avatar;
+        }
+      }
+    }
+  } catch (e) {}
+  renderSharedProfileUI();
+}
+
+function renderSharedProfileUI() {
+  const avatarEl = document.getElementById('maths-user-avatar');
+  const nameEl = document.getElementById('maths-user-name');
+  const speechEl = document.getElementById('mascot-speech');
+
+  const displayName = state.userName || 'Student';
+  if (avatarEl) avatarEl.textContent = state.userAvatar || '🐼';
+  if (nameEl) nameEl.textContent = displayName;
+
+  if (speechEl && state.userName) {
+    speechEl.innerHTML = `
+      <p class="lang-en">Hi <strong>${state.userName}</strong>! I'm <strong>Owl Ollie</strong> — ready for Singapore P1 Maths? 🎉</p>
+      <p class="lang-zh">你好，<strong>${state.userName}</strong>！我是<strong>猫头鹰老师</strong>，一起来挑战一年级数学吧！🎉</p>
+    `;
+  }
+}
+
+function editSharedProfileName() {
+  const nextName = prompt('Enter your name (synced with Chinese & Maths) / 输入名字（华语和数学通用）：', state.userName || '');
+  if (nextName === null) return;
+  const clean = nextName.trim();
+  if (!clean) return;
+  state.userName = clean;
+  try {
+    localStorage.setItem('chineseLearnerUserName', clean);
+    if (state.profileId) {
+      const rawDir = localStorage.getItem('chineseLearnerProfiles');
+      if (rawDir) {
+        const dir = JSON.parse(rawDir);
+        if (dir[state.profileId]) {
+          dir[state.profileId].name = clean;
+          localStorage.setItem('chineseLearnerProfiles', JSON.stringify(dir));
+        }
+      }
+    }
+  } catch (e) {}
+  renderSharedProfileUI();
+}
+
+function getScopedStorageKey() {
+  return state.profileId ? `${STORAGE_KEY}_${state.profileId}` : STORAGE_KEY;
+}
+
 // ---- Persistence ----
 function loadState() {
+  loadSharedProfile();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(getScopedStorageKey()) || localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       state.progress = parsed.progress || {};
@@ -33,10 +103,12 @@ function loadState() {
 
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    const payload = JSON.stringify({
       progress: state.progress,
       lang: state.lang
-    }));
+    });
+    localStorage.setItem(getScopedStorageKey(), payload);
+    localStorage.setItem(STORAGE_KEY, payload);
   } catch (e) {}
 }
 
@@ -394,6 +466,10 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(state.lang);
   updateHeaderStats();
   renderUnitsGrid();
+
+  // Profile badge click
+  const profileBadge = document.getElementById('maths-profile-badge');
+  if (profileBadge) profileBadge.addEventListener('click', editSharedProfileName);
 
   // Language buttons
   document.querySelectorAll('.lang-btn').forEach(btn => {
