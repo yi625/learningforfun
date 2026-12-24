@@ -86,15 +86,21 @@ function getScopedStorageKey() {
   return state.profileId ? `${STORAGE_KEY}_${state.profileId}` : STORAGE_KEY;
 }
 
-// ---- Persistence ----
+// ---- Persistence (strictly per-profile so new profiles start fresh at 0%) ----
 function loadState() {
   loadSharedProfile();
+  state.progress = {};
   try {
-    const raw = localStorage.getItem(getScopedStorageKey()) || localStorage.getItem(STORAGE_KEY);
+    const key = getScopedStorageKey();
+    const raw = localStorage.getItem(key);
     if (raw) {
       const parsed = JSON.parse(raw);
       state.progress = parsed.progress || {};
       state.lang = parsed.lang || 'both';
+    } else {
+      // Keep preferred language even for a brand-new profile, but progress stays empty (0%)
+      const savedLang = localStorage.getItem('p1_maths_lang');
+      if (savedLang) state.lang = savedLang;
     }
   } catch (e) {
     console.warn('Could not load saved maths progress', e);
@@ -108,7 +114,7 @@ function saveState() {
       lang: state.lang
     });
     localStorage.setItem(getScopedStorageKey(), payload);
-    localStorage.setItem(STORAGE_KEY, payload);
+    localStorage.setItem('p1_maths_lang', state.lang);
   } catch (e) {}
 }
 

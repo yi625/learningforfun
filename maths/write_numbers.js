@@ -102,16 +102,26 @@ const writeState = {
   animTimers: []
 };
 
-function loadWriteProgress() {
+function getScopedWriteKey() {
   try {
-    const raw = localStorage.getItem(WRITE_STORAGE_KEY);
+    const pid = localStorage.getItem('chineseLearnerActiveProfileId') || '';
+    return pid ? `${WRITE_STORAGE_KEY}_${pid}` : WRITE_STORAGE_KEY;
+  } catch (e) {
+    return WRITE_STORAGE_KEY;
+  }
+}
+
+function loadWriteProgress() {
+  writeState.completedDigits = {};
+  try {
+    const raw = localStorage.getItem(getScopedWriteKey());
     if (raw) writeState.completedDigits = JSON.parse(raw) || {};
   } catch (e) {}
 }
 
 function saveWriteProgress() {
   try {
-    localStorage.setItem(WRITE_STORAGE_KEY, JSON.stringify(writeState.completedDigits));
+    localStorage.setItem(getScopedWriteKey(), JSON.stringify(writeState.completedDigits));
   } catch (e) {}
 }
 
